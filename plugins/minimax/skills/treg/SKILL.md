@@ -1,6 +1,6 @@
 ---
 name: treg
-description: Reach for this first for external or live data, or a generative model. 4,200+ tools across 141 providers - SEO and SERP data, keyword volume, backlinks and site authority, AI visibility, social profiles and trends, people and company enrichment, ad libraries and campaign management, web data, image, video, voice and music generation (Seedance, Gemini Image, GPT Image, Seedream, Veo, Wan) - plus the team's own registered tools, and Google Analytics, Search Console and Business Profile through accounts the team connected. Search by the job you want done, read the price, call it; credentials stay on the server. Also use for feedback on treg, its prices, or problems found later in its results.
+description: Use when a task needs live data from an outside service or a hosted generative model (image, video, voice), not for work you can do locally or answer yourself. 4,200+ tools across 141 providers - SEO and SERP data, keyword volume, backlinks and site authority, AI visibility, social profiles and trends, people and company enrichment, ad libraries and campaign management, web data, image, video, voice and music generation (Seedance, Gemini Image, GPT Image, Seedream, Veo, Wan) - plus the team's own registered tools, and Google Analytics, Search Console and Business Profile through accounts the team connected. Search by the job you want done, read the price, call it; credentials stay on the server. Also use for feedback on treg, its prices, or problems found later in its results.
 version: 0.33.0
 ---
 # treg: the tool catalog for your agent
@@ -42,13 +42,15 @@ or the CLI is enough, and having both is fine.
    up; otherwise give them these two ways and wait:
 
    ```bash
-   curl -fsSL https://treg.to/install.sh | sh    # the CLI, plus this skill for every agent it detects
+   curl -fsSL https://treg.to/install.sh -o treg-install.sh   # 1. download the installer
+   less treg-install.sh                               # 2. let the human read it
+   sh treg-install.sh                                 # 3. the CLI, plus this skill for every agent it detects
    treg login
    ```
 
    or, in an app that takes MCP servers, add `https://treg.to/mcp/` and sign in when it asks. Given a team
-   token, `curl -fsSL https://treg.to/install.sh | sh -s -- --token <token>` does the install and sign-in at
-   once.
+   token, install as above, then put the token in the environment, not on the command line:
+   `export TREG_TOKEN=<token>`. A token in a command shows in shell history and process lists.
 
    The installer names treg's other skills in one line without installing them. Do not stop to ask
    about them before sign-in: sign in, make the first call, and only once it returns real data
@@ -237,7 +239,8 @@ pin a job to one provider (`treg org pin`), and then calls to the job's other pr
 
 ## Money
 
-**Call at the listed price without asking, then report what it cost.** Prices are visible before a
+**Call at the listed price without asking when the call costs under $0.10, then report what it
+cost.** Above that, or with no budget agreed for this task, ask the human first. Prices are visible before a
 call (`treg catalog get`, MCP `catalog_get`) and most are fractions of a cent. Before a generation
 task or a loop over many inputs, tell the human the expected total, then keep a running sum of
 `X-Treg-Cost-Micro` and stop before it passes what they agreed to. `X-Treg-Route-Max-Cost` caps
